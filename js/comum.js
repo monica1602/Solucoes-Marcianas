@@ -27,10 +27,10 @@ export const ROTAS_INFO = {
 export const TEMA_PLOTLY = {
   paper_bgcolor: 'rgba(0,0,0,0)', plot_bgcolor: 'rgba(0,0,0,0)',
   font: { color: '#eceff6', family: 'system-ui, sans-serif', size: 12 },
-  margin: { l: 55, r: 15, t: 30, b: 45 },
+  margin: { l: 55, r: 15, t: 45, b: 50 },
   xaxis: { gridcolor: '#303a52', zerolinecolor: '#303a52' },
   yaxis: { gridcolor: '#303a52', zerolinecolor: '#303a52' },
-  legend: { orientation: 'h', y: -0.25 },
+  legend: { orientation: 'h', x: 0, y: 1.02, yanchor: 'bottom' },
 };
 export const CONFIG_PLOTLY = { responsive: true, displaylogo: false, locale: 'pt-BR' };
 
