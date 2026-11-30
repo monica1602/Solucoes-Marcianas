@@ -98,7 +98,7 @@ function calcular() {
   $('calcular').disabled = true;
   setTimeout(() => {
     const t0 = performance.now();
-    const r = planejarRotas(T, estado.origem, estado.destino, PONTOS_CEL, { orcamento_h: +$('orcamento').value, max_paradas: +$('max-paradas').value });
+    const r = planejarRotas(T, estado.origem, estado.destino, PONTOS_CEL, { orcamento_h: +$('orcamento').value, max_paradas: +$('max-paradas').value, base: CELULA_BASE });
     $('calcular').disabled = false;
     if (!r) { estado.rotas = null; $('status').textContent = 'Não há caminho transitável com os limites atuais.'; desenharRotas(); return; }
     estado.rotas = r;
@@ -178,7 +178,7 @@ function exploracao() {
   const feito = estatisticas(T, sub);
   const aqui = r.caminho[k];
   const volta = arvoreRetorno.tempo[aqui];
-  const paradas = (r.paradas ?? []).filter((p) => sub.includes(p.celula)).length;
+  const paradas = (r.indices_paradas ?? []).filter((j) => j <= k).length;
   const gasto = feito.tempo_s + paradas * T.p.parada_min * 60;
   const orc = +$('orcamento').value * 3600;
   const folga = orc - gasto - volta;

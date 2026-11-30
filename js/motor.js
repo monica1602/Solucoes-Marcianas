@@ -251,7 +251,7 @@ export function rotaCientifica(t, origem, destino, pontos, { orcamento_s, retorn
   const seq = [origem, destino];
   const escolhidos = [];
   let total = tp(origem, destino) + retorno_s;
-  if (!Number.isFinite(total)) return null;
+  if (!Number.isFinite(total) || total > orcamento_s) return null;
   const restantes = new Set(candidatos.map((_, i) => i));
   while (escolhidos.length < max_paradas) {
     let melhor = null;
@@ -270,21 +270,23 @@ export function rotaCientifica(t, origem, destino, pontos, { orcamento_s, retorn
     total += melhor.extra;
     restantes.delete(melhor.i);
   }
-  const caminho = [];
+  const caminho = [], indices_paradas = [];
   for (let k = 0; k < seq.length - 1; k++) {
     const seg = caminhoDijkstra(arvores.get(seq[k]), seq[k + 1]);
     caminho.push(...(k ? seg.slice(1) : seg));
+    if (k < escolhidos.length) indices_paradas.push(caminho.length - 1);
   }
   const est = estatisticas(t, caminho);
   const valor = escolhidos.reduce((s, c) => s + c.valor, 0);
-  return { modo: 'cientifica', caminho, paradas: escolhidos, valor, ...est,
+  return { modo: 'cientifica', caminho, paradas: escolhidos, indices_paradas, valor, ...est,
     tempo_paradas_s: escolhidos.length * parada, tempo_total_eva_s: est.tempo_s + escolhidos.length * parada + retorno_s };
 }
 
-export function planejarRotas(t, origem, destino, pontos, { orcamento_h = 6, max_paradas = 5 } = {}) {
+// O retorno vai do destino à base (habitat); por padrão a base é a própria partida.
+export function planejarRotas(t, origem, destino, pontos, { orcamento_h = 6, max_paradas = 5, base = origem } = {}) {
   const curta = buscar(t, origem, destino, 'curta');
   const segura = buscar(t, origem, destino, 'segura');
-  const retorno = buscar(t, destino, origem, 'segura');
+  const retorno = destino === base ? { caminho: [destino], ...estatisticas(t, [destino]) } : buscar(t, destino, base, 'segura');
   if (!curta || !segura || !retorno) return null;
   const cientifica = rotaCientifica(t, origem, destino, pontos, { orcamento_s: orcamento_h * 3600, retorno_s: retorno.tempo_s, max_paradas });
   for (const r of [curta, segura]) r.tempo_total_eva_s = r.tempo_s + retorno.tempo_s;

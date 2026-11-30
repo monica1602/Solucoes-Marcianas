@@ -69,3 +69,25 @@ test('níveis de risco cobrem o intervalo', () => {
   assert.equal(M.nivelRisco(0.05).nivel, 'baixo');
   assert.equal(M.nivelRisco(0.9).nivel, 'muito alto');
 });
+
+test('rota científica é nula quando nem a ida e volta direta cabe no orçamento', () => {
+  const R = M.planejarRotas(t, origem, destino, pontos, { orcamento_h: 2 });
+  assert.ok(R.segura.tempo_total_eva_s > 2 * 3600);
+  assert.equal(R.cientifica, null);
+});
+
+test('retorno termina na base mesmo com partida diferente', () => {
+  const outra = pontos.find((p) => p.id === 'rochette').celula;
+  const R = M.planejarRotas(t, outra, destino, pontos, { orcamento_h: 6, base: origem });
+  assert.equal(R.retorno.caminho[0], destino);
+  assert.equal(R.retorno.caminho.at(-1), origem);
+});
+
+test('índices das paradas seguem a ordem de visita ao longo do caminho', () => {
+  const c = M.planejarRotas(t, origem, destino, pontos, { orcamento_h: 6 }).cientifica;
+  assert.equal(c.indices_paradas.length, c.paradas.length);
+  c.indices_paradas.forEach((j, k) => {
+    assert.equal(c.caminho[j], c.paradas[k].celula);
+    if (k) assert.ok(j > c.indices_paradas[k - 1]);
+  });
+});
