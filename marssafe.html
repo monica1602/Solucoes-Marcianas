@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarsSafe – painel de segurança para caminhadas | Soluções Marcianas</title>
+<meta name="description" content="Painel go/no-go para atividades extraveiculares em Marte: risco do terreno, clima histórico REMS, radiação média medida pelo RAD e cenários simulados de recursos do traje.">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="https://cdn.jsdelivr.net/npm/plotly.js-basic-dist-min@2.35.2/plotly-basic.min.js" integrity="sha384-wQ3lfCxuvLfhHGiSdHF5+e3NZ1zNwEMd8/nII+K7VKChF9llO/OwOcn/aVRkB7az" crossorigin="anonymous" defer></script>
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-marssafe.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo marte">Proposta 3</span><span class="selo">Clima REMS histórico (Gale)</span><span class="selo st-hipotetico">Recursos do traje: cenário simulado</span>
+    <h1>MarsSafe: painel de segurança para caminhadas</h1>
+    <p class="sub">Combina o risco do terreno da rota escolhida, condições ambientais <b>históricas</b> e um <b>cenário simulado</b> de recursos do traje para apoiar a decisão “sair / não sair” de uma atividade extraveicular (EVA).</p>
+  </section>
+
+  <div class="aviso-box"><b>Atenção às fontes.</b> Temperatura e pressão vêm de ~<span id="n-sols"></span> sols do REMS (rover Curiosity, <b>cratera Gale</b>, a ~3.700 km de Jezero), de <span id="periodo"></span>, agregados por mês marciano: é uma <b>climatologia histórica</b>, não a previsão do tempo de hoje em Jezero. Capacidades de oxigênio, bateria e taxas de consumo são <b>valores simulados</b> e ajustáveis, não especificações de um traje real.</div>
+
+  <div class="layout-app">
+    <aside class="painel-lateral" aria-label="Parâmetros da EVA">
+      <label for="rota">Rota</label>
+      <select id="rota"></select>
+      <p class="mini" id="rota-origem"></p>
+      <label for="mes">Mês marciano (estação)</label>
+      <select id="mes"></select>
+      <label for="o2">Oxigênio do traje (simulado): <output id="o2-v"></output></label>
+      <input type="range" id="o2" min="4" max="10" step="0.5" value="8">
+      <label for="bat">Bateria do traje (simulado): <output id="bat-v"></output></label>
+      <input type="range" id="bat" min="4" max="10" step="0.5" value="8">
+      <label for="reserva">Reserva mínima exigida: <output id="reserva-v"></output></label>
+      <input type="range" id="reserva" min="10" max="50" step="5" value="25">
+      <label for="poeira">Cenário de poeira (simulado)</label>
+      <select id="poeira">
+        <option value="limpo">Céu típico</option>
+        <option value="regional">Tempestade regional</option>
+        <option value="global">Tempestade global</option>
+      </select>
+    </aside>
+    <section>
+      <div class="ficha" id="decisao" aria-live="polite"></div>
+      <div class="indicadores" id="indicadores"></div>
+      <h2>Recursos ao longo da caminhada (simulação)</h2>
+      <div class="grafico" id="g-recursos"></div>
+      <h2>Clima histórico por mês marciano (REMS, cratera Gale)</h2>
+      <div class="grafico" id="g-clima"></div>
+      <h2>Lista de verificação</h2>
+      <div class="tabela-rolagem"><table id="checklist"></table></div>
+      <details class="info-box"><summary><b>Hipóteses do modelo de consumo</b></summary>
+        <ul>
+          <li>Consumo de O₂ e energia em repouso = 1 unidade por hora; aumenta com o esforço estimado do trecho: <i>fator = 1 + 0,8 × risco + 0,04 × inclinação de subida (graus)</i>.</li>
+          <li>Paradas científicas consomem 0,9 unidade por hora de O₂ e 1,0 de energia (instrumentos).</li>
+          <li>Frio: abaixo de −60 °C, o aquecimento acrescenta até +25% ao consumo de energia.</li>
+          <li>Poeira (simulado): tempestade regional reduz a visibilidade e soma +10% à energia; tempestade global é tratada como critério de “não sair”.</li>
+          <li>Radiação: média de ~0,64 mSv/sol de equivalente de dose na superfície, medida pelo RAD do Curiosity em Gale (Hassler et al., 2014, <i>Science</i> 343). Valor de referência histórico; a exposição real varia com o ciclo solar, eventos de partículas solares e blindagem pelo relevo.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+</main>
+</body>
+</html>

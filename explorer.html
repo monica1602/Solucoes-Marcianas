@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarsScience Explorer – mapa de descobertas em Jezero | Soluções Marcianas</title>
+<meta name="description" content="Locais reais de amostragem do Perseverance na cratera Jezero, filtrados por tipo de rocha e zona geológica, para montar caminhadas com objetivos científicos.">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-explorer.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo marte">Proposta 2</span><span class="selo">20 locais reais de amostragem do Perseverance</span><span class="selo aviso">Valor científico = hipótese de priorização</span>
+    <h1>MarsScience Explorer: mapa de descobertas científicas</h1>
+    <p class="sub">Os pontos do mapa são os locais em que o rover Perseverance coletou amostras (lista oficial da NASA), associados à posição do rover no sol da coleta. Filtre por tipo de rocha ou zona, escolha os alvos e o sistema monta uma caminhada de ida e volta à base dentro do orçamento de tempo.</p>
+  </section>
+
+  <div class="layout-app">
+    <aside class="painel-lateral" aria-label="Filtros e seleção">
+      <label for="f-zona">Zona geológica</label>
+      <select id="f-zona"><option value="">Todas</option></select>
+      <label for="f-tipo">Tipo de amostra</label>
+      <select id="f-tipo"><option value="">Todos</option></select>
+      <label for="orc">Orçamento da caminhada: <output id="orc-v"></output></label>
+      <input type="range" id="orc" min="2" max="10" step="0.5" value="7">
+      <p><button type="button" class="botao" id="montar">Montar caminhada com os selecionados</button></p>
+      <p class="status-calc" id="status" role="status" aria-live="polite"></p>
+      <div class="lista-pontos" id="lista" aria-label="Locais de amostragem"></div>
+    </aside>
+    <section>
+      <div class="mapa-caixa" id="mapa"></div>
+      <div class="mapa-info" id="mapa-info">Clique num ponto para ver detalhes · role para aproximar.</div>
+      <div class="legenda-barra" id="legenda"></div>
+      <div id="detalhe" class="ficha" style="margin-top:.8rem">Selecione um local na lista ou no mapa.</div>
+      <h2>Roteiro da caminhada científica</h2>
+      <div id="roteiro"><p class="mini">Marque locais na lista e clique em “Montar caminhada”.</p></div>
+      <div class="info-box"><b>Como o valor científico é definido (hipótese do protótipo).</b> 5 = rochas sedimentares ou alteradas por água do delta e da margem (maior potencial de bioassinaturas); 4 = rochas ígneas e impactitos (datação e contexto); 3 = regolito; 1 = amostra de atmosfera. Não é uma classificação oficial da NASA. Camadas espectrais (CRISM) e de química in situ (PIXL, SHERLOC) são propostas como evolução futura.</div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

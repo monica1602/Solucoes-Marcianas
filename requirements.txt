@@ -1,0 +1,8 @@
+numpy
+pandas
+rasterio
+networkx
+scipy
+pillow
+streamlit
+plotly

@@ -1,0 +1,38 @@
+{
+  "cenario": "Base (pouso Octavia E. Butler) → Wildcat Ridge",
+  "origem": {
+    "linha": 179,
+    "coluna": 595
+  },
+  "destino": {
+    "linha": 138,
+    "coluna": 462
+  },
+  "limites": {
+    "r0": 98,
+    "r1": 219,
+    "c0": 422,
+    "c1": 635
+  },
+  "networkx": "3.4.2",
+  "rotas": {
+    "curta": {
+      "custo": 3001.1486118055313,
+      "distancia_m": 3001.1486118055313,
+      "tempo_s": 4555.142258388895,
+      "celulas": 134
+    },
+    "segura": {
+      "custo": 6261.773744569624,
+      "distancia_m": 3107.9186224572863,
+      "tempo_s": 4720.692227593085,
+      "celulas": 136
+    },
+    "retorno": {
+      "custo": 5546.561251362204,
+      "distancia_m": 3107.871397880167,
+      "tempo_s": 4335.134556969144,
+      "celulas": 136
+    }
+  }
+}

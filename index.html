@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluções Marcianas – mapa inteligente para caminhadas em Marte</title>
+<meta name="description" content="Protótipo para o NASA Space Apps Challenge 2026: MarsPath AI, MarsScience Explorer e MarsSafe com dados reais da cratera Jezero.">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-inicio.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo marte">NASA Space Apps Challenge 2026</span><span class="selo">Guia Interplanetário de Sobrevivência: Mapa Marciano</span>
+    <h1>Por onde ir, quanto arriscar e como voltar — em Marte</h1>
+    <p class="sub">Um mapa multicamadas da cratera Jezero, construído com dados públicos da NASA e do USGS, que planeja caminhadas de astronautas: compara rotas, prioriza alvos científicos e verifica se há margem para voltar à base.</p>
+    <p><a class="botao" href="marspath.html">Abrir o MarsPath AI</a> <a class="botao sec" href="apresentacao.html">Ver a simulação de caminhada</a></p>
+  </section>
+  <div class="indicadores" id="indicadores"></div>
+
+  <h2>Três módulos, um mesmo mapa</h2>
+  <div class="grade g3">
+    <article class="cartao destaque"><span class="selo marte">Recomendado</span><h3>MarsPath AI</h3><p>Selecione dois pontos e compare a rota mais curta, a de menor risco estimado e a de maior valor científico, com retorno e modo de emergência.</p><p class="mini">Python · Rasterio · NetworkX · A*/Dijkstra no navegador · Plotly</p><a class="botao pequeno" href="marspath.html">Planejar rota</a></article>
+    <article class="cartao"><h3>MarsScience Explorer</h3><p>Locais reais de amostragem do Perseverance por tipo de rocha e zona; monte uma caminhada científica dentro do orçamento de tempo.</p><p class="mini">Pandas · lista oficial de amostras · MMGIS</p><a class="botao pequeno" href="explorer.html">Explorar</a></article>
+    <article class="cartao"><h3>MarsSafe</h3><p>Painel go/no-go: risco do terreno, clima histórico REMS, dose média RAD e cenários simulados de oxigênio e energia do traje.</p><p class="mini">Pandas · Plotly · Streamlit</p><a class="botao pequeno" href="marssafe.html">Avaliar EVA</a></article>
+  </div>
+
+  <div class="aviso-box"><b>Protótipo demonstrativo, não sistema operacional.</b> As rotas são estimativas com hipóteses explícitas (velocidade, limite de inclinação, pesos de risco) sobre um DTM de 20 m que não mostra rochas e crateras pequenas. Clima e radiação são registros <b>históricos</b> da cratera Gale; recursos do traje são <b>simulados</b>. Nada aqui é um trajeto certificado para astronautas.</div>
+
+  <h2 id="problemas">Análise do problema</h2>
+  <p>Legenda: <span class="selo st-estabelecido">comprovado</span> risco documentado por missões; <span class="selo st-candidato">hipótese</span> plausível mas não quantificado para humanos; <span class="selo st-hipotetico">simulado</span> tratado no protótipo com valores fictícios.</p>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Categoria</th><th>Riscos</th><th>Consequências</th><th>Como uma solução digital ajuda</th><th>Natureza</th></tr></thead>
+    <tbody>
+      <tr><td><b>Navegação e orientação</b></td><td>Sem GPS; poucas referências visuais; mapas orbitais não mostram obstáculos pequenos; ida e volta precisam ser planejadas.</td><td>Desvios de rota, consumo extra de recursos, perda de orientação.</td><td>Rotas pré-calculadas sobre DTM georreferenciado, perfil de elevação, retorno calculado de qualquer ponto.</td><td><span class="selo st-estabelecido">comprovado</span></td></tr>
+      <tr><td><b>Segurança física</b></td><td>Encostas, rochas, crateras, solo instável, poeira, mobilidade limitada pelo traje.</td><td>Quedas, danos ao traje, atolamento (rovers já ficaram presos em areia, como o Spirit).</td><td>Camadas de inclinação, rugosidade e risco; bloqueio de células acima de 25°; rota de menor risco.</td><td><span class="selo st-estabelecido">comprovado</span> (terreno) · <span class="selo st-candidato">hipótese</span> (limites para humanos)</td></tr>
+      <tr><td><b>Condições ambientais</b></td><td>Temperaturas muito baixas, tempestades de poeira, pressão de ~1% da terrestre, radiação, visibilidade reduzida.</td><td>Sobrecarga térmica e energética do traje, cancelamento de EVAs.</td><td>Climatologia por estação, cenários de poeira e dose estimada no MarsSafe.</td><td><span class="selo st-estabelecido">comprovado</span> (medições REMS/RAD) · <span class="selo st-hipotetico">simulado</span> (cenários)</td></tr>
+      <tr><td><b>Recursos e limitações</b></td><td>Oxigênio, energia, tempo máximo, carga transportada, necessidade de voltar ao habitat.</td><td>Retorno sem reserva: situação crítica.</td><td>Orçamento de tempo que inclui o retorno; curvas de recursos; mapa de alcance de retorno.</td><td><span class="selo st-hipotetico">simulado</span></td></tr>
+      <tr><td><b>Objetivos científicos</b></td><td>Selecionar formações e amostras com evidências de água e potencial de bioassinaturas em tempo limitado.</td><td>Paradas pouco produtivas ou alvos perdidos.</td><td>Locais reais de amostragem, valor científico explícito e otimização da ordem de visita.</td><td><span class="selo st-estabelecido">comprovado</span> (amostras) · <span class="selo st-candidato">hipótese</span> (valor)</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Navegue pelo projeto</h2>
+  <div class="grade">
+    <a class="cartao" href="solucoes.html"><h3>10 soluções</h3><p>Propostas detalhadas e matriz ponderada.</p></a>
+    <a class="cartao" href="dados.html"><h3>Dados e regiões</h3><p>Fontes da NASA, camadas e por que Jezero.</p></a>
+    <a class="cartao" href="metodo.html"><h3>Método</h3><p>Modelo de risco, algoritmos, validação e 48 h.</p></a>
+    <a class="cartao" href="apresentacao.html"><h3>Apresentação</h3><p>Caminhada simulada e pitch de 3 minutos.</p></a>
+  </div>
+  <p class="mini">Fonte oficial do desafio: <a href="https://www.spaceappschallenge.org/2026/challenges/interplanetary-survival-guide-martian-map/?tab=resources" target="_blank" rel="noopener">NASA Space Apps Challenge 2026 – recursos do Mapa Marciano</a>.</p>
+</main>
+</body>
+</html>
