@@ -116,8 +116,12 @@ def amostras():
         r = {"amostra": linhas[i - 1], "numero": int(m.group(1))}
         j = i + 1
         while j < min(len(linhas) - 1, i + 22) and not linhas[j].startswith("Sample No."):
-            if linhas[j].endswith(":"):
-                r[linhas[j][:-1]] = linhas[j + 1]
+            chave = linhas[j].replace("\xa0", " ")
+            if chave.endswith(":"):
+                r[chave[:-1].strip()] = linhas[j + 1].strip()
+                j += 2
+            elif linhas[j + 1].startswith(":"):
+                r[chave.strip()] = linhas[j + 1][1:].strip()
                 j += 2
             else:
                 j += 1
@@ -140,6 +144,7 @@ TIPO_PT = {
     "Serpentinite": "Serpentinito", "Igneous/impactite": "Ígnea / impactito", "Igneous": "Ígnea",
     "Igneous or sedimentary": "Ígnea ou sedimentar",
     "Likely mixed sedimentary and igneous grains": "Regolito (grãos sedimentares e ígneos)", "n/a": "Atmosfera",
+    "Not reported": "Não informado pela NASA",
 }
 NOTAS = {
     "Sid": "Unidade Séítah: rocha ígnea rica em olivina, formada pelo resfriamento lento de magma.",
@@ -175,7 +180,7 @@ def gerar_ciencia(info):
         p = posicao_no_sol(wps, sol)
         if p is None:
             continue
-        tipo = r.get("Rock Type", "n/a")
+        tipo = r.get("Rock Type", "Not reported")
         feat = r.get("Feature Name", r["amostra"])
         linha = {"numero": r["numero"], "amostra": r["amostra"], "local": feat, "tipo_amostra": r.get("Sample Type", ""),
                  "tipo_rocha": tipo, "sol_selada": sol, "data_selada": r.get("Date Sealed", ""),

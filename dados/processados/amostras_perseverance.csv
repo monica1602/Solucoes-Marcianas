@@ -24,5 +24,6 @@ numero,amostra,local,tipo_amostra,tipo_rocha,sol_selada,data_selada,local_atual,
 23,Lefroy Bay,Turquoise Bay,Rock Core,Sedimentary,949,"Oct. 21, 2023",Perseverance Rover,77.347043,18.488715,933
 24,Comet Geyser,Bunsen Peak,Rock Core,Silica-cemented Carbonate,1088,"March 12, 2024",Perseverance Rover,77.327203,18.491833,1084
 25,Sapphire Canyon,Cheyava Falls,Rock Core,Sedimentary,1215,"July 21, 2024",Perseverance Rover,77.305191,18.497484,1210
+26,Silver Mountain,Shallow Bay,Rock Core,Not reported,1401,"Jan. 28, 2025",Perseverance Rover,77.264745,18.460553,1400
 27,Green Gardens,Tablelands,Rock Core,Serpentinite,1433,"March 2, 2025",Perseverance Rover,77.2592,18.461407,1431
 28,Main River,Broom Point,Rock Core,Igneous/impactite,1441,"March 10, 2025",Perseverance Rover,77.258503,18.461727,1435

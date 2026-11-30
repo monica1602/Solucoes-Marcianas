@@ -10,7 +10,7 @@ Protótipo para o desafio **NASA Space Apps Challenge 2026 – Guia Interplanet�
 |---|---|
 | `index.html` | Visão geral e análise do problema |
 | `marspath.html` | **MarsPath AI** – rota mais curta, de menor risco e científica, retorno, modos planejamento/exploração/emergência |
-| `explorer.html` | **MarsScience Explorer** – 19 locais de amostragem do Perseverance e roteiro científico |
+| `explorer.html` | **MarsScience Explorer** – 20 locais de amostragem do Perseverance e roteiro científico |
 | `marssafe.html` | **MarsSafe** – painel go/no-go com clima REMS, dose RAD e cenários de O₂/energia |
 | `solucoes.html` | 10 propostas e matriz de avaliação com pesos ajustáveis |
 | `dados.html` | Fontes de dados, integração das camadas e comparação de 5 regiões |
