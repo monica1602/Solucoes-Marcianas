@@ -95,7 +95,7 @@ function graficos(s, mesSel) {
     { x: t, y: yO2, name: 'O₂ restante', mode: 'lines+markers', line: { color: '#60a5fa' } },
     { x: t, y: yEn, name: 'Energia restante', mode: 'lines+markers', line: { color: '#fbbf24' } },
     { x: [0, t[3]], y: [s.res * 100, s.res * 100], name: 'Reserva mínima', mode: 'lines', line: { color: '#f87171', dash: 'dash' } },
-  ], { ...TEMA_PLOTLY, height: 280, xaxis: { ...TEMA_PLOTLY.xaxis, title: 'Horas desde a saída (ida → paradas → volta)', tickformat: '.1f', hoverformat: '.2f', automargin: true }, yaxis: { ...TEMA_PLOTLY.yaxis, title: '% restante', range: [ymin - 5, 105], hoverformat: '.0f' } }, CONFIG_PLOTLY);
+  ], { ...TEMA_PLOTLY, height: 280, xaxis: { ...TEMA_PLOTLY.xaxis, title: 'Horas desde a saída (ida → paradas → volta)', type: 'linear', tickformat: '.1f', hoverformat: '.2f', automargin: true }, yaxis: { ...TEMA_PLOTLY.yaxis, title: '% restante', range: [ymin - 5, 105], hoverformat: '.0f' } }, CONFIG_PLOTLY);
   const x = CLIMA_MENSAL.map((m) => `Mês ${m.mes}`);
   Plotly.react('g-clima', [
     { x, y: CLIMA_MENSAL.map((m) => m.tmax_media), name: 'Máx. média (°C)', type: 'scatter', mode: 'lines+markers', line: { color: '#fb923c' } },
