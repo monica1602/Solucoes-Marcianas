@@ -1,0 +1,28 @@
+numero,amostra,local,tipo_amostra,tipo_rocha,sol_selada,data_selada,local_atual,lon,lat,sol_posicao
+1,Roubion,Roubion,Atmospheric,n/a,164,"Aug. 6, 2021",Sample Depot,77.45165,18.427695,157
+2,Montdenier,Rochette,Rock Core,Igneous,194,"Sept. 6, 2021",Sample Depot,77.444366,18.430739,180
+3,Montagnac,Rochette,Rock Core,Igneous,196,"Sept. 8, 2021",Perseverance Rover,77.444366,18.430739,180
+4,Salette,Brac,Rock Core,Igneous,262,"Nov. 15, 2021",Perseverance Rover,77.443019,18.433964,248
+5,Coulettes,Brac,Rock Core,Igneous,271,"Nov. 24, 2021",Sample Depot,77.443019,18.433964,248
+6,Robine,Issole,Rock Core,Igneous,298,"Dec. 22, 2021",Perseverance Rover,77.441373,18.432661,286
+7,Malay,Issole,Rock Core,Igneous,337,"Jan. 31, 2022",Sample Depot,77.441314,18.432609,335
+8,(aka Hahonih),Sid,Rock Core,Igneous,371,"March 7, 2022",Perseverance Rover,77.452434,18.443902,362
+9,(aka Atsah),Sid,Rock Core,Igneous,377,"March 13, 2022",Sample Depot,77.452434,18.443902,362
+10,Swift Run,Skinner Ridge,Rock Core,Sedimentary,490,"July 7, 2022",Perseverance Rover,77.406168,18.458895,477
+11,Skyland,Skinner Ridge,Rock Core,Sedimentary,495,"July 12, 2022",Sample Depot,77.406168,18.458895,477
+12,Hazeltop,Wildcat Ridge,Rock Core,Sedimentary,509,"July 27, 2022",Perseverance Rover,77.405925,18.458647,502
+13,Bearwallow,Wildcat Ridge,Rock Core,Sedimentary,516,"Aug. 3, 2022",Sample Depot,77.405925,18.458647,502
+14,Shuyak,Amalik,Rock Core,Sedimentary,575,"Oct. 2, 2022",Perseverance Rover,77.40144,18.450726,565
+15,Mageik,Amalik,Rock Core,Sedimentary,619,"Nov. 16, 2022",Sample Depot,77.399154,18.453644,609
+16,Kukaklek,Hidden Harbor,Rock Core,Sedimentary,631,"Nov. 29, 2022",Perseverance Rover,77.401437,18.451625,629
+17,Atmo Mountain,Observation Mountain,Regolith,Likely mixed sedimentary and igneous grains,634,"Dec. 2, 2022",Perseverance Rover,77.401257,18.451331,632
+18,Crosswind Lake,Observation Mountain,Regolith,Likely mixed sedimentary and igneous grains,639,"Dec. 7, 2022",Sample Depot,77.401257,18.451331,632
+19,Melyn,Berea,Rock Core,Sedimentary,749,"March 30, 2023",Perseverance Rover,77.383988,18.470212,736
+20,Otis Peak,Emerald Lake,Rock Core,Sedimentary,832,"June 23, 2023",Perseverance Rover,77.368194,18.482988,821
+21,Pilot Mountain,Dream Lake,Rock Core,Sedimentary,913,"Sept. 15, 2023",Perseverance Rover,77.350694,18.483443,911
+22,Pelican Point,Hans Amundsen Memorial Workspace,Rock Core,Sedimentary,923,"Sept. 25, 2023",Perseverance Rover,77.350694,18.483443,911
+23,Lefroy Bay,Turquoise Bay,Rock Core,Sedimentary,949,"Oct. 21, 2023",Perseverance Rover,77.347043,18.488715,933
+24,Comet Geyser,Bunsen Peak,Rock Core,Silica-cemented Carbonate,1088,"March 12, 2024",Perseverance Rover,77.327203,18.491833,1084
+25,Sapphire Canyon,Cheyava Falls,Rock Core,Sedimentary,1215,"July 21, 2024",Perseverance Rover,77.305191,18.497484,1210
+27,Green Gardens,Tablelands,Rock Core,Serpentinite,1433,"March 2, 2025",Perseverance Rover,77.2592,18.461407,1431
+28,Main River,Broom Point,Rock Core,Igneous/impactite,1441,"March 10, 2025",Perseverance Rover,77.258503,18.461727,1435

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dados da NASA e regiões marcianas | Soluções Marcianas</title>
+<meta name="description" content="Fontes de dados públicas sobre Marte usadas e avaliadas no projeto, integração das camadas e comparação de cinco regiões candidatas.">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/layout.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Partes 2 e 3 do prompt</span>
+    <h1>Dados científicos e escolha da região</h1>
+    <p class="sub">Quais dados existem, quais usamos de fato, o que é histórico, o que precisa ser estimado e por que escolhemos a cratera Jezero. Resoluções marcadas com “verificar” não foram confirmadas pela equipe para o produto específico.</p>
+  </section>
+
+  <h2 id="usados">Dados efetivamente usados no protótipo</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Dado</th><th>Instrumento / missão</th><th>Resolução</th><th>Formato</th><th>Acesso</th><th>Uso no site</th><th>Natureza</th></tr></thead>
+    <tbody>
+      <tr><td>DTM de Jezero (JEZ_ctx_B_soc_008, MOLA + geoide)</td><td>CTX/MRO, processado pelo USGS para a navegação por terreno (TRN) do Mars 2020</td><td>20 m/pixel</td><td>GeoTIFF equiretangular (Mars 2000 esfera)</td><td><a href="https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/CTX/JEZ_ctx_B_soc_008_DTM_MOLAtopography_DeltaGeoid_20m_Eqc_latTs0_lon0.tif">download direto (USGS)</a></td><td>Elevação, inclinação, rugosidade, risco, grafo de rotas</td><td><span class="selo st-estabelecido">medido (derivado)</span></td></tr>
+      <tr><td>Ortomosaico de Jezero</td><td>CTX/MRO (USGS, Mars 2020 TRN)</td><td>6 m/pixel (reamostrado no site para ~20 m)</td><td>GeoTIFF</td><td><a href="https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/mars2020_trn/CTX/JEZ_ctx_B_soc_008_orthoMosaic_6m_Eqc_latTs0_lon0.tif">download direto (USGS)</a></td><td>Imagem de fundo do mapa</td><td><span class="selo st-estabelecido">medido</span></td></tr>
+      <tr><td>Waypoints e trajeto do Perseverance</td><td>Mars 2020 (MMGIS / JPL)</td><td>Posição por sol</td><td>GeoJSON</td><td><a href="https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json">waypoints</a> · <a href="https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_traverse.json">trajeto</a></td><td>Trajeto real e posição das amostras</td><td><span class="selo st-estabelecido">histórico</span></td></tr>
+      <tr><td>Lista de amostras</td><td>Mars 2020 (NASA)</td><td>—</td><td>Página HTML</td><td><a href="https://science.nasa.gov/mission/mars-2020-perseverance/mars-rock-samples/">NASA Mars Rock Samples</a></td><td>Pontos científicos do Explorer</td><td><span class="selo st-estabelecido">histórico</span></td></tr>
+      <tr><td>Clima diário REMS</td><td>REMS/Curiosity (boletim do Centro de Astrobiología)</td><td>1 valor por sol</td><td>JSON</td><td><a href="https://mars.nasa.gov/rss/api/?feed=weather&amp;category=msl&amp;feedtype=json">API pública mars.nasa.gov</a></td><td>Climatologia mensal do MarsSafe</td><td><span class="selo st-parcial">histórico, outra região (Gale)</span></td></tr>
+      <tr><td>Dose de radiação na superfície</td><td>RAD/Curiosity (Hassler et al., 2014)</td><td>Média ~0,64 mSv/sol</td><td>Publicação</td><td><a href="https://doi.org/10.1126/science.1244797">doi:10.1126/science.1244797</a></td><td>Estimativa de dose da EVA</td><td><span class="selo st-parcial">média histórica</span></td></tr>
+      <tr><td>Velocidade, risco, consumo do traje, valor científico</td><td>—</td><td>—</td><td>Parâmetros no código</td><td><a href="metodo.html#custo">Método</a></td><td>Custos de rota e recursos</td><td><span class="selo st-hipotetico">simulado / hipótese</span></td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="fontes">Fontes públicas avaliadas</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Fonte</th><th>Tipo de dado</th><th>Objetivo original</th><th>Cobertura</th><th>Resolução</th><th>Formato / acesso</th><th>Pré-processamento</th><th>Aplicação</th></tr></thead>
+    <tbody>
+      <tr><td><a href="https://trek.nasa.gov/mars/">NASA Mars Trek</a></td><td>Mosaicos, DEMs, camadas temáticas</td><td>Portal de visualização da NASA</td><td>Global + áreas de pouso</td><td>Varia por camada</td><td>Visualizador web e serviços de tiles (verificar endpoints por camada)</td><td>Baixo</td><td>Referência visual e validação</td></tr>
+      <tr><td><a href="https://pds.nasa.gov/">NASA PDS</a> (<a href="https://pds-geosciences.wustl.edu/">Geociências</a>, <a href="https://pds-imaging.jpl.nasa.gov/">Imagens</a>, <a href="https://pds-atmospheres.nmsu.edu/">Atmosferas</a>)</td><td>Arquivo oficial de dados das missões</td><td>Preservação científica</td><td>Todas as missões</td><td>Varia</td><td>Download de arquivos PDS3/PDS4; busca via <a href="https://ode.rsl.wustl.edu/mars/">Mars ODE</a></td><td>Alto</td><td>Fonte primária de REMS, MEDA, RAD, CRISM, HiRISE</td></tr>
+      <tr><td><a href="https://www.uahirise.org/">HiRISE</a> (MRO)</td><td>Imagens e DTMs estéreo</td><td>Geomorfologia em alta resolução</td><td>Faixas selecionadas (pequena fração do planeta)</td><td>~25–50 cm/pixel (imagem); DTM ~1–2 m</td><td>JP2/IMG no PDS</td><td>Médio/alto</td><td>Detecção de rochas e DTM fino nas áreas críticas</td></tr>
+      <tr><td>CTX (MRO)</td><td>Imagens pancromáticas</td><td>Contexto para HiRISE/CRISM</td><td>Quase global</td><td>~6 m/pixel</td><td>PDS; mosaico global <a href="https://murray-lab.caltech.edu/CTX/">Murray Lab (Caltech)</a></td><td>Médio</td><td>Imagem de fundo e DTMs regionais</td></tr>
+      <tr><td>CRISM (MRO)</td><td>Espectros VNIR/IR</td><td>Mineralogia (filossilicatos, carbonatos)</td><td>Alvos selecionados + mapeamento</td><td>~18–36 m/pixel nos alvos (verificar por produto)</td><td>PDS (MTRDR)</td><td>Alto</td><td>Camada de minerais do Explorer (futuro)</td></tr>
+      <tr><td>MOLA (MGS)</td><td>Altimetria laser</td><td>Topografia global</td><td>Global</td><td>~463 m/pixel (grade 128 pixels/grau)</td><td>PDS / USGS</td><td>Baixo</td><td>Controle vertical do DTM CTX; contexto regional</td></tr>
+      <tr><td>THEMIS (Mars Odyssey)</td><td>Infravermelho térmico diurno/noturno</td><td>Propriedades térmicas e composição</td><td>Global</td><td>~100 m/pixel (IR)</td><td>PDS; mosaicos USGS</td><td>Médio</td><td>Inércia térmica (rocha × poeira) como camada de risco</td></tr>
+      <tr><td>REMS (Curiosity)</td><td>Temperatura, pressão, umidade, UV</td><td>Meteorologia de superfície</td><td>Cratera Gale</td><td>Medições horárias; boletim diário</td><td>PDS Atmosferas; JSON público</td><td>Baixo (boletim) / alto (PDS)</td><td>Climatologia do MarsSafe</td></tr>
+      <tr><td>MEDA (Perseverance)</td><td>Temperatura, pressão, vento, poeira, radiação</td><td>Meteorologia em Jezero</td><td>Cratera Jezero</td><td>Medições de alta frequência</td><td>PDS Atmosferas</td><td>Alto</td><td>Substituir REMS por dados locais (evolução)</td></tr>
+      <tr><td>RAD (Curiosity)</td><td>Dose e espectro de partículas</td><td>Ambiente de radiação</td><td>Cratera Gale</td><td>Contínua</td><td>PDS; publicações</td><td>Médio</td><td>Estimativa de dose da EVA</td></tr>
+      <tr><td><a href="https://astrogeology.usgs.gov/">USGS Astrogeology</a></td><td>Mosaicos, mapas geológicos, DTMs</td><td>Cartografia planetária</td><td>Global + regiões</td><td>Varia</td><td>GeoTIFF, shapefile, serviços</td><td>Baixo/médio</td><td>DTM e ortomosaico usados no protótipo</td></tr>
+      <tr><td><a href="https://data.nasa.gov/">NASA Open Data Portal</a></td><td>Catálogo de conjuntos de dados</td><td>Descoberta de dados</td><td>—</td><td>—</td><td>Catálogo web</td><td>—</td><td>Busca de dados adicionais</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="camadas">Integração das camadas</h2>
+  <div class="grade g3">
+    <article class="cartao"><h3>A · Imagem óptica</h3><p>CTX 6 m reamostrado para a grade de 20 m do DTM. Futuro: recortes HiRISE nas áreas de maior risco.</p></article>
+    <article class="cartao"><h3>B · Topografia</h3><p>DTM CTX 20 m → inclinação (diferenças centrais), rugosidade (índice TRI) e grafo de rotas.</p></article>
+    <article class="cartao"><h3>C · Térmica</h3><p>THEMIS ~100 m: proposta para distinguir rocha exposta de poeira (inércia térmica). Exige reamostragem e não foi integrada.</p></article>
+    <article class="cartao"><h3>D · Espectral</h3><p>CRISM: proposta para minerais hidratados; os locais de amostragem já trazem a classificação de rocha da NASA.</p></article>
+    <article class="cartao"><h3>E · Atmosfera</h3><p>REMS (Gale) agregado por mês marciano; não é condição atual nem local.</p></article>
+    <article class="cartao"><h3>F · Radiação</h3><p>Média RAD por sol multiplicada pela duração da EVA.</p></article>
+  </div>
+  <div class="info-box"><b>Como combinamos as camadas.</b> Tudo é convertido para a projeção equiretangular Mars 2000 (esfera de raio 3.396.190 m) do DTM; imagens de maior resolução são reamostradas para 20 m e dados pontuais (amostras, waypoints) são convertidos de longitude/latitude para a célula da grade. Dados com outra cobertura (REMS, RAD) entram como séries temporais, não como camadas espaciais, e cada valor indica sua origem e data.</div>
+
+  <h2 id="regioes">Comparação de regiões</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Região</th><th>Características</th><th>Relevância científica</th><th>Dados disponíveis</th><th>Riscos de exploração</th><th>Complexidade do protótipo</th><th>Nota (1–5)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Cratera Jezero</b> (18,4° N, 77,5° L)</td><td>Cratera de ~45 km com delta fluvial e lago antigo</td><td>Rochas sedimentares e amostras para retorno à Terra; potencial de bioassinaturas</td><td>DTM CTX 20 m e ortomosaico preparados pelo USGS para o pouso; HiRISE; trajeto e amostras do Perseverance; MEDA</td><td>Frente do delta íngreme, campos de rochas</td><td>Baixa: dados prontos e bem georreferenciados</td><td class="n n5">5</td></tr>
+      <tr><td>Cratera Gale e Monte Sharp</td><td>Cratera de ~154 km com montanha estratificada de ~5 km</td><td>Registro de habitabilidade; clima e radiação medidos</td><td>HiRISE, CTX, trajeto do Curiosity, REMS e RAD</td><td>Encostas, dunas ativas, terreno com rochas afiadas</td><td>Média</td><td class="n n4">4</td></tr>
+      <tr><td>Elysium Planitia</td><td>Planície vulcânica plana</td><td>Interior do planeta (InSight)</td><td>HiRISE/CTX; dados sísmicos e meteorológicos do InSight</td><td>Baixos (terreno plano)</td><td>Baixa, mas pouca variedade científica para caminhadas</td><td class="n n3">3</td></tr>
+      <tr><td>Valles Marineris</td><td>Cânion de milhares de km e vários km de profundidade</td><td>Estratigrafia e depósitos hidratados</td><td>HiRISE, CTX, CRISM, MOLA</td><td>Muito altos: encostas extremas, deslizamentos</td><td>Alta: escala e relevo dificultam rotas a pé</td><td class="n n2">2</td></tr>
+      <tr><td>Utopia Planitia</td><td>Grande planície do norte; locais do Viking 2 e do Zhurong</td><td>Gelo subsuperficial e processos periglaciais</td><td>HiRISE/CTX; dados de missões de outras agências exigem verificação de acesso</td><td>Baixos a moderados</td><td>Média</td><td class="n n3">3</td></tr>
+    </tbody>
+  </table></div>
+  <p><b>Escolha: cratera Jezero.</b> É a única região em que um DTM de 20 m já processado, um ortomosaico de 6 m, o trajeto real de um rover e a lista oficial de amostras estão disponíveis sem chave de API, cobrindo a escala de uma caminhada (1–10 km). O recorte usado tem ~13,6 × 6,2 km (682 × 311 células).</p>
+</main>
+</body>
+</html>

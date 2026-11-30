@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulação de caminhada e pitch | Soluções Marcianas</title>
+<meta name="description" content="Simulação de uma caminhada em Jezero calculada pelo MarsPath AI, roteiro do pitch de 3 minutos e recomendação final.">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/layout.js"></script>
+<script type="module" src="js/pagina-apresentacao.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Partes 10, 12 e 13 do prompt</span><span class="selo aviso">Valores calculados ao vivo pelo motor, com hipóteses explícitas</span>
+    <h1>Simulação de uma caminhada em Jezero</h1>
+    <p class="sub">Os números abaixo são calculados agora, no seu navegador, pelo mesmo motor da página MarsPath AI. Não são medições da NASA.</p>
+  </section>
+  <div id="simulacao"><p class="status-calc">Calculando…</p></div>
+
+  <h2 id="pitch">Pitch de 3 minutos</h2>
+  <section class="slide"><span class="tempo">0:00–0:20 · Problema</span><h3>Marte não tem GPS, nem resgate rápido.</h3><p>Os dados existem — décadas de imagens, topografia e clima —, mas estão espalhados em plataformas, escalas e formatos diferentes. Um astronauta precisa de uma resposta simples: <i>por onde vou, quanto arrisco e como volto?</i></p></section>
+  <section class="slide"><span class="tempo">0:20–0:35 · Segurança</span><h3>Cada caminhada é limitada pelo oxigênio e pelo caminho de volta.</h3><p>Encostas, rochas e poeira tornam a distância em linha reta enganosa. O retorno seguro tem que ser planejado antes da saída.</p></section>
+  <section class="slide"><span class="tempo">0:35–0:55 · Solução</span><h3>MarsPath AI</h3><p>Um mapa multicamadas que compara três rotas — mais curta, menor risco e maior valor científico — e já calcula o retorno, explicando as vantagens e os riscos de cada uma.</p></section>
+  <section class="slide"><span class="tempo">0:55–1:10 · Dados reais</span><h3>DTM CTX 20 m e ortomosaico 6 m do USGS, trajeto e amostras do Perseverance, clima REMS e radiação RAD.</h3><p>Tudo baixado de fontes públicas por um script reproduzível. O que é simulado está marcado como simulado.</p></section>
+  <section class="slide"><span class="tempo">1:10–1:50 · Demonstração</span><h3>Tela MarsPath AI</h3><ol><li>Camada de risco ligada; base no local de pouso.</li><li>Destino: Wildcat Ridge. Três rotas aparecem; a tabela mostra distância, tempo e risco.</li><li>Clique num ponto distante no modo emergência: caminho de volta e oxigênio restante.</li></ol></section>
+  <section class="slide"><span class="tempo">1:50–2:15 · Planejamento</span><h3>Telas Explorer e MarsSafe</h3><p>Escolher alvos sedimentares do delta, ver quais cabem em 7 h, e conferir no MarsSafe a decisão go/no-go para a estação escolhida.</p></section>
+  <section class="slide"><span class="tempo">2:15–2:35 · Benefícios e diferencial</span><h3>Explicável, offline e honesto sobre a incerteza.</h3><p>Algoritmos clássicos (A*, Dijkstra) validados contra NetworkX; roda no navegador sem servidor; cada número mostra sua origem.</p></section>
+  <section class="slide"><span class="tempo">2:35–2:50 · Futuro</span><h3>HiRISE de 1 m, detecção de rochas, dados MEDA de Jezero e recálculo em tempo real.</h3></section>
+  <section class="slide"><span class="tempo">2:50–3:00 · Mensagem final</span><h3>Transformamos dados de Marte em decisões seguras: ir, explorar e voltar.</h3></section>
+
+  <h2 id="recomendacao">Recomendação final</h2>
+  <div class="ficha">
+    <p>A proposta recomendada é o <b>MarsPath AI</b>, com MarsScience Explorer e MarsSafe como módulos que reutilizam o mesmo pipeline e o mesmo grafo de terreno.</p>
+    <ul>
+      <li><b>Utilidade científica:</b> liga rotas a amostras reais do Perseverance.</li>
+      <li><b>Disponibilidade de dados:</b> DTM e ortomosaico de Jezero prontos e públicos, sem chave de API.</li>
+      <li><b>Facilidade:</b> algoritmos clássicos de grafos, Python e JavaScript, sem treinar modelos.</li>
+      <li><b>Demonstração:</b> resultado visual imediato — dois cliques e três rotas comparadas.</li>
+      <li><b>Responsabilidade:</b> resolução e hipóteses expostas; nenhuma rota é apresentada como certificada.</li>
+    </ul>
+    <p><b>Para começar:</b> <code>python3 analise/coletar.py && python3 analise/preparar.py</code>, abrir <a href="marspath.html">MarsPath AI</a> e ajustar os parâmetros em <code>analise/modelo_rotas.py</code>.</p>
+  </div>
+</main>
+</body>
+</html>

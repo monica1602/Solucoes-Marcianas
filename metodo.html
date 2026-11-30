@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Método, arquitetura e validação | Soluções Marcianas</title>
+<meta name="description" content="Como o MarsPath AI transforma o DTM em grafo, calcula risco e rotas, como validamos os resultados e o plano de 48 horas.">
+<link rel="stylesheet" href="css/estilo.css">
+<script type="module" src="js/layout.js"></script>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <span class="selo">Partes 7, 8, 9 e 11 do prompt</span>
+    <h1>Método, arquitetura e validação</h1>
+    <p class="sub">Todos os parâmetros abaixo estão em <code>analise/modelo_rotas.py</code> e são exportados para o navegador; mudar um valor e rodar o pipeline atualiza o site inteiro.</p>
+  </section>
+
+  <h2 id="arquitetura">Arquitetura</h2>
+  <pre class="arquitetura">USGS (DTM 20 m, CTX 6 m) ─┐
+NASA MMGIS (waypoints)   ─┼─► analise/coletar.py ─► dados/cache/
+NASA (amostras, REMS)    ─┘
+                               analise/preparar.py (Rasterio, NumPy, Pandas)
+                               ├─► js/terreno.js   (grade de elevação compactada)
+                               ├─► js/ciencia.js   (amostras + trajeto)
+                               ├─► js/clima.js     (REMS mensal)
+                               └─► img/jezero_ctx.jpg
+analise/rotas.py (NetworkX) ─► tests/referencia_rotas.json ─► npm test
+js/motor.js (A*, Dijkstra, paradas) ─► páginas HTML (canvas + Plotly)   |   app.py (Streamlit)</pre>
+  <p>O site é estático e funciona <b>offline</b> depois de carregado (só o Plotly vem de CDN): todo o cálculo de rotas roda no navegador, sem servidor. Isso imita a restrição real de Marte, onde o atraso de comunicação com a Terra (de ~4 a ~24 minutos em cada sentido) impede depender de serviços remotos.</p>
+
+  <h2 id="custo">Modelo de terreno e custo</h2>
+  <div class="grade g2">
+    <article class="cartao"><h3>Risco de cada célula</h3>
+      <p class="formula">risco = 0,6 · min(θ / 25°, 1)² + 0,4 · min(TRI / 5 m, 1)</p>
+      <p>θ = inclinação calculada por diferenças centrais no DTM; TRI = diferença média de elevação para os 8 vizinhos (rugosidade). Células com θ &gt; 25° são <b>bloqueadas</b>. Classes: baixo &lt; 0,15 ≤ moderado &lt; 0,35 ≤ alto &lt; 0,6 ≤ muito alto.</p></article>
+    <article class="cartao"><h3>Velocidade a pé</h3>
+      <p class="formula">v = 3,0 km/h · e<sup>−3,5 · |declive + 0,05|</sup></p>
+      <p>Função de Tobler com velocidade máxima reduzida de 6 para 3 km/h (hipótese para traje pressurizado e gravidade de 0,38 g). O declive é dz/dh do trecho; a assimetria faz subir custar mais que descer.</p></article>
+    <article class="cartao"><h3>Três rotas</h3>
+      <ul>
+        <li><b>Curta:</b> A* minimizando a distância 3D.</li>
+        <li><b>Menor risco:</b> A* minimizando tempo · (1 + 6 · risco).</li>
+        <li><b>Científica:</b> Dijkstra entre base, destino e candidatos; inserção gulosa da parada com maior valor ÷ tempo extra, enquanto ida + paradas (20 min cada) + retorno couber no orçamento.</li>
+        <li><b>Retorno:</b> A* de menor risco no sentido inverso; em emergência, um Dijkstra reverso a partir da base dá o caminho de qualquer célula.</li>
+      </ul></article>
+    <article class="cartao"><h3>O que o modelo não sabe</h3>
+      <ul>
+        <li>Rochas, fendas e crateras menores que ~2–3 células (40–60 m).</li>
+        <li>Coesão do solo, areia fofa, dunas ativas.</li>
+        <li>Iluminação, sombras e linha de visada.</li>
+        <li>Fadiga, carga transportada, falhas de equipamento.</li>
+        <li>Erro vertical do DTM (não quantificado aqui; verificar no relatório do USGS).</li>
+      </ul></article>
+  </div>
+
+  <h2 id="validacao">Validação</h2>
+  <div class="tabela-rolagem"><table>
+    <thead><tr><th>Verificação</th><th>Como</th><th>Resultado</th><th>Tipo</th></tr></thead>
+    <tbody>
+      <tr><td>Fontes</td><td>Todas as URLs baixadas por script, sem chave de API, com cache</td><td>7 arquivos oficiais</td><td>Dados reais</td></tr>
+      <tr><td>Sistema de coordenadas</td><td>Leitura da projeção no GeoTIFF; conversão lon/lat ↔ célula testada nos dois sentidos</td><td>Erro &lt; 1 célula</td><td>Teste automático</td></tr>
+      <tr><td>Alinhamento das camadas</td><td>Trajeto do Perseverance sobreposto à imagem CTX e ao DTM</td><td>Trajeto segue as feições visíveis</td><td>Inspeção visual</td></tr>
+      <tr><td>Algoritmos de rota</td><td>Motor JavaScript comparado com NetworkX (A*) no mesmo grafo</td><td>Mesmos custos (tolerância numérica)</td><td>Teste automático</td></tr>
+      <tr><td>Coerência entre rotas</td><td>Curta ≤ segura em distância; segura ≤ curta em risco; científica dentro do orçamento</td><td>Aprovado</td><td>Teste automático</td></tr>
+      <tr><td>Comparação com trajeto real</td><td>Distância do rover (~45 km até o sol 2022) e região percorrida versus áreas de risco baixo</td><td>Qualitativa</td><td>Dados reais</td></tr>
+      <tr><td>Desempenho</td><td>Tempo de cálculo exibido na interface</td><td>&lt; 1 s para 3 rotas + retorno (212 mil células)</td><td>Medição local</td></tr>
+      <tr><td>Recursos do traje e radiação</td><td>Não validáveis com dados públicos</td><td>Explicitamente simulados</td><td>Simulação</td></tr>
+    </tbody>
+  </table></div>
+  <p>Execute <code>npm test</code> para rodar os testes (Node 18+). Para regenerar a referência: <code>python3 analise/rotas.py</code>.</p>
+
+  <h2 id="mvp">MVP</h2>
+  <div class="grade g3">
+    <article class="cartao"><h3>Obrigatório (feito)</h3><ul><li>Mapa real de Jezero</li><li>Camadas: imagem, elevação, inclinação, rugosidade, risco, retorno</li><li>Partida e destinos científicos</li><li>Rotas com indicadores de risco</li><li>Fichas das amostras</li><li>Origem dos dados em cada tela</li><li>Pipeline reproduzível</li></ul></article>
+    <article class="cartao"><h3>Desejável</h3><ul><li>Modo emergência (feito)</li><li>Painel go/no-go (feito)</li><li>Streamlit (feito)</li><li>Dados MEDA de Jezero</li><li>Camada térmica THEMIS</li></ul></article>
+    <article class="cartao"><h3>Futuro</h3><ul><li>DTM HiRISE nas áreas críticas</li><li>Detecção de rochas</li><li>CRISM</li><li>Navegação AR</li><li>Telemetria real do traje</li></ul></article>
+  </div>
+
+  <h2 id="cronograma">Plano de 48 horas</h2>
+  <ol class="passos">
+    <li><b>0–6 h:</b> problema, região (Jezero), dados e MVP.</li>
+    <li><b>6–12 h:</b> <code>coletar.py</code> e <code>preparar.py</code>; primeiro mapa com imagem e DTM.</li>
+    <li><b>12–24 h:</b> modelo de risco, grafo, A*/Dijkstra e referência NetworkX.</li>
+    <li><b>24–36 h:</b> interface (mapa, painel, tabela, perfil) e integração Explorer/MarsSafe.</li>
+    <li><b>36–42 h:</b> testes, ajustes de parâmetros, validação visual com o trajeto real.</li>
+    <li><b>42–48 h:</b> README, vídeo, pitch de 3 minutos.</li>
+  </ol>
+</main>
+</body>
+</html>
