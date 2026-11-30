@@ -101,7 +101,7 @@ function graficos(s, mesSel) {
     { x, y: CLIMA_MENSAL.map((m) => m.tmax_media), name: 'Máx. média (°C)', type: 'scatter', mode: 'lines+markers', line: { color: '#fb923c' } },
     { x, y: CLIMA_MENSAL.map((m) => m.tmin_media), name: 'Mín. média (°C)', type: 'scatter', mode: 'lines+markers', line: { color: '#60a5fa' } },
     { x, y: CLIMA_MENSAL.map((m) => m.pressao_media_pa), name: 'Pressão média (Pa)', type: 'bar', yaxis: 'y2', marker: { color: CLIMA_MENSAL.map((m) => (m.mes === mesSel.mes ? 'rgba(242,121,61,.55)' : 'rgba(148,163,184,.25)')) } },
-  ], { ...TEMA_PLOTLY, height: 320, yaxis: { ...TEMA_PLOTLY.yaxis, title: '°C' }, yaxis2: { title: 'Pa', overlaying: 'y', side: 'right', gridcolor: 'rgba(0,0,0,0)', range: [600, 950] } }, CONFIG_PLOTLY);
+  ], { ...TEMA_PLOTLY, height: 320, margin: { ...TEMA_PLOTLY.margin, r: 60 }, yaxis: { ...TEMA_PLOTLY.yaxis, title: '°C' }, yaxis2: { title: 'Pa', overlaying: 'y', side: 'right', automargin: true, gridcolor: 'rgba(0,0,0,0)', range: [600, 950] } }, CONFIG_PLOTLY);
 }
 
 avaliar();
