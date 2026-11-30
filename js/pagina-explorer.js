@@ -11,7 +11,7 @@ let ativo = null, rota = null;
 const mapa = new MapaMarte($('mapa'), T, {
   aoClicar: (i) => {
     let melhor = null, dmin = Infinity;
-    for (const p of PONTOS_CEL) {
+    for (const p of visiveis()) {
       const d = Math.hypot(Math.floor(p.celula / T.w) - Math.floor(i / T.w), (p.celula % T.w) - (i % T.w));
       if (d < dmin) { dmin = d; melhor = p; }
     }
