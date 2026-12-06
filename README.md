@@ -35,6 +35,7 @@ O site é um mapa multicamadas da cratera **Jezero**, montado com dados público
 11. [Testes e validação](#testes-e-validação)
 12. [Limitações](#limitações)
 13. [Publicação](#publicação)
+14. [Apresentação em slides](#apresentação-em-slides)
 
 ---
 
@@ -291,3 +292,12 @@ A referência das rotas fica em `tests/referencia_rotas.json`, calculada de form
 ## Publicação
 
 O site é publicado pelo **GitHub Pages** a partir da branch `main` (raiz do repositório). Cada merge na `main` atualiza https://monica1602.github.io/Solucoes-Marcianas/ automaticamente. A versão Streamlit não é publicada pelo Pages: rode localmente ou em um serviço como o Streamlit Community Cloud.
+
+## Apresentação em slides
+
+Apresentação de 17 slides que explica o site, com fotos reais da NASA (Jezero, Perseverance e amostras) e capturas do site publicado:
+
+- [Solucoes-Marcianas-apresentacao.pdf](slides/Solucoes-Marcianas-apresentacao.pdf): para ver direto no GitHub;
+- [Solucoes-Marcianas-apresentacao.pptx](slides/Solucoes-Marcianas-apresentacao.pptx): para editar e apresentar (inclui notas do apresentador).
+
+Os créditos de cada imagem estão no próprio slide e no slide final.
